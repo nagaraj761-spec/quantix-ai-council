@@ -65,5 +65,5 @@ function renderProviders(){
 $("#clearData").onclick=()=>{if(confirm("Delete all local prototype missions, messages and verdicts from this device?")){state={tasks:[],messages:[],verdicts:{}};localStorage.removeItem(STORE);currentTask=null;$("#sessionPanel").hidden=true;save();renderMessages();toast("Local prototype data cleared.")}};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").hidden=false});
 $("#installBtn").onclick=async()=>{if(!deferredInstall){toast("Use browser menu → Add to Home screen.");return}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installBtn").hidden=true};
-if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("/sw.js").catch(()=>{})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 renderTasks();renderProviders();
