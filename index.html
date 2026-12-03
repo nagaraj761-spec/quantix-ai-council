@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="QUANTIX AI COUNCIL — multi-agent research workspace">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<title>QUANTIX AI COUNCIL</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">Q</div><div><div class="brand-name">QUANTIX <span>AI COUNCIL</span></div><div class="brand-sub">MULTI-AGENT INTELLIGENCE WORKSPACE</div></div></div>
+    <button id="installBtn" class="icon-btn" hidden aria-label="Install app">＋ Install</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> COUNCIL SYSTEM · PROTOTYPE</div>
+      <h1>One mission.<br><em>Four perspectives.</em></h1>
+      <p>Assign work, compare viewpoints, challenge assumptions and make the final call.</p>
+      <div class="chairman"><div class="chair-avatar">C</div><div><small>CHAIRMAN</small><strong>You control the council</strong></div><span class="status-pill">LOCAL WORKSPACE</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="council">Council Room</button>
+      <button class="tab" data-tab="tasks">Task Board</button>
+      <button class="tab" data-tab="connections">Connections</button>
+    </nav>
+
+    <section id="council" class="page active">
+      <div class="section-head"><div><div class="eyebrow">01 / COMMAND</div><h2>Start a council mission</h2></div><span class="tiny-tag">ALL MODE</span></div>
+      <label class="field-label" for="mission">What should the council work on?</label>
+      <textarea id="mission" rows="3" placeholder="Example: Design a reliable Nifty 500 stock-scanning workflow. Identify risks and propose a test plan."></textarea>
+      <div class="assign-head"><span class="field-label">Assign specialists</span><button id="selectAll" class="text-btn">Select all</button></div>
+      <div class="agent-grid">
+        <label class="agent-choice"><input type="checkbox" value="chatgpt" checked><span class="agent-icon master">G</span><span><b>ChatGPT</b><small>Master Coordinator</small></span><i>✓</i></label>
+        <label class="agent-choice"><input type="checkbox" value="gemini" checked><span class="agent-icon gemini">✦</span><span><b>Gemini</b><small>Research Specialist</small></span><i>✓</i></label>
+        <label class="agent-choice"><input type="checkbox" value="claude" checked><span class="agent-icon claude">A</span><span><b>Claude</b><small>Quality Reviewer</small></span><i>✓</i></label>
+        <label class="agent-choice"><input type="checkbox" value="grok" checked><span class="agent-icon grok">X</span><span><b>Grok</b><small>Devil’s Advocate</small></span><i>✓</i></label>
+      </div>
+      <div class="mode-row"><div><b>Execution mode</b><small>Assign + discuss + challenge + synthesize</small></div><span class="mode-chip">FULL COUNCIL</span></div>
+      <button id="launchBtn" class="primary-btn">Launch council mission <span>↗</span></button>
+      <p class="micro-note">No provider API is called in demo mode. All sample agent outputs are marked as simulated.</p>
+
+      <div id="sessionPanel" class="session-panel" hidden>
+        <div class="section-head"><div><div class="eyebrow">02 / LIVE WORKSPACE</div><h2 id="sessionTitle">Mission room</h2></div><span class="live-tag"><span class="pulse"></span> SESSION</span></div>
+        <div id="agentResults" class="results"></div>
+        <div class="debate-card">
+          <div class="debate-top"><div><div class="eyebrow">03 / DISCUSSION</div><h3>Council discussion</h3></div><span class="tiny-tag">MANUAL / DEMO</span></div>
+          <div id="discussion" class="discussion"><div class="empty-state">Your council discussion will appear here.</div></div>
+          <div class="reply-controls">
+            <select id="replyAgent" aria-label="Choose speaker"><option value="chairman">Chairman</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option><option value="claude">Claude</option><option value="grok">Grok</option></select>
+            <input id="replyText" placeholder="Add a comment or pasted AI response…">
+            <button id="sendReply" class="send-btn" aria-label="Send">↑</button>
+          </div>
+        </div>
+        <div class="verdict-card">
+          <div class="eyebrow">04 / CHAIRMAN'S DECISION</div><h3>Final verdict workspace</h3>
+          <textarea id="verdict" rows="4" placeholder="Write the final decision after reviewing the evidence, disagreements and risks…"></textarea>
+          <button id="saveVerdict" class="secondary-btn">Save chairman’s verdict</button>
+          <p id="verdictStatus" class="micro-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks" class="page">
+      <div class="section-head"><div><div class="eyebrow">WORK MANAGEMENT</div><h2>Task board</h2></div><span class="tiny-tag" id="taskCount">0 TASKS</span></div>
+      <div id="taskList" class="task-list"><div class="empty-state">No missions yet. Start one in Council Room.</div></div>
+      <div class="note-card"><b>How assignment works</b><p>Each selected specialist gets a distinct role prompt. In this prototype, you can copy each prompt into that provider’s app and paste its reply back into the discussion.</p></div>
+    </section>
+
+    <section id="connections" class="page">
+      <div class="section-head"><div><div class="eyebrow">PROVIDER STATUS</div><h2>AI connections</h2></div><span class="tiny-tag">HONEST STATUS</span></div>
+      <div class="notice"><b>Prototype limitation</b><p>This PWA does not contain provider credentials and does not silently connect to your ChatGPT, Gemini, Claude or Grok subscriptions. Consumer subscriptions and API billing are separate in many cases.</p></div>
+      <div id="providerList" class="provider-list"></div>
+      <div class="note-card"><b>Safe integration plan</b><ol><li>Run the optional backend on a trusted host.</li><li>Add API keys as server environment variables only.</li><li>Enable one provider at a time and test usage limits.</li><li>Never paste API secrets into this mobile page or share them in chat.</li></ol></div>
+      <details class="tech-details"><summary>Technical setup / API endpoint</summary><p>Optional Node backend starter is included in the project ZIP. The PWA expects <code>POST /api/council/:provider</code>. Without that backend, use manual response mode.</p><p>Supported adapter targets: OpenAI, Gemini, Anthropic Claude and xAI Grok. Availability, model names, pricing and regional access must be verified before enabling.</p></details>
+      <button id="clearData" class="danger-btn">Clear local prototype data</button>
+    </section>
+  </main>
+  <footer><span>QUANTIX AI COUNCIL</span><span>BUILD 0.1 · PRIVATE PROTOTYPE</span></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
